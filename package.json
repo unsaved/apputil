@@ -30,7 +30,7 @@
   "homepage": "https://github.com/unsaved/apputil",
   "repository": {
     "type": "git",
-    "url": "https://github.com/unsaved/apputil.git"
+    "url": "git+https://github.com/unsaved/apputil.git"
   },
   "dependencies": {
     "yargs": "^18.0.0",
