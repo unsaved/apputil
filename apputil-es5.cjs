@@ -77,3 +77,70 @@ module.exports.offsetDate = (date, h=0, m=0, s=0, ms=0) => {
     return h || m || s || ms ?
       new Date(newDate.getTime() + h*60*60*1000 + m*60*1000 + s*1000 + ms) : newDate;
 };
+
+/*
+ * Tagged template literal: removes common indentation across non-blank lines.
+ * - Leading/trailing blank line trimmed.
+ * - Tabs normalized to 4 spaces.
+ */
+module.exports.dedent = (strings, ...values) => {
+    let text = "";
+    for (let i = 0; i < strings.length; i += 1) text += strings[i] + (values[i] ?? "");
+
+    const lines = text.replace(/^\n|\n\s*$/g, "").split("\n");
+
+    let minIndent = Infinity;
+    for (const line of lines) {
+        if (!line.trim()) continue;
+
+        let count = 0;
+        for (const ch of line) {
+            if (ch === " ") count += 1;
+            else if (ch === "\t") count += 4;
+            else break;
+        }
+
+        if (count < minIndent) minIndent = count;
+    }
+    if (minIndent === Infinity) minIndent = 0;
+
+    const processed = lines.map(line => {
+        let stripped = line;
+        let removed = 0;
+
+        while (removed < minIndent && stripped) {
+            const ch = stripped[0];
+
+            if (ch === " ") {
+                stripped = stripped.slice(1);
+                removed += 1;
+            } else if (ch === "\t") {
+                stripped = stripped.slice(1);
+                removed += 4;
+            } else {
+                break;
+            }
+        }
+
+        return stripped.replace(/\t/g, "    ");
+    });
+
+    return processed.join("\n");
+};
+
+/*
+ * Tagged template literal: aggressively normalizes multiline content into a single line.
+ * - Trim each line (both ends), drop blank lines, join with single space.
+ * - Leading/trailing blank line trimmed before processing.
+ * - Tabs normalized to 4 spaces.
+ */
+module.exports.trimAndJoin = (strings, ...values) => {
+    let text = "";
+    for (let i = 0; i < strings.length; i += 1) text += strings[i] + (values[i] ?? "");
+
+    const lines = text.replace(/^\n|\n\s*$/g, "").split("\n");
+
+    const normalized = lines.map(l => l.replace(/\t/g, "    ").trim()).filter(l => l.length > 0);
+
+    return normalized.join(" ");
+};
