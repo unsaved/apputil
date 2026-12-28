@@ -53,7 +53,8 @@ For all of the Coding Standards I give, use the rules not only when you are prov
 scripts, but for all instructions and examples in your conversational messages.
 
 ## Language-independent Coding Conventions
-- **Line Limit**: Adhere to a 100-character line limit for all files.
+- **Line Limit**: Adhere to a 100-character line limit for all code files (programming code,
+  HTML, JSON, SQL, etc). (Does not apply to freeform text or markdown files).
 - **Indentation** (No tabs):
   - 4 spaces for programming, scripting, and shell languages.
   - 2 spaces for HTML, data formats like JSON, XML, and programming/scripting line continuations.
@@ -75,10 +76,11 @@ scripts, but for all instructions and examples in your conversational messages.
 - **Strings**: Use backtick template literals with `${}` interpolation instead of explicit string
   concatenation.
 - **Strings**: To facilitate usage of multiline backtick strings without needing the string constant
-  lines to make a mess by not being indented with the adjoining code, use function `@lib/dedent.js`.
+  lines to make a mess by not being indented with the adjoining code, use function `dedent` from
+  `apputil-es6.mjs` (`apputil-es5.cjs` for CommonJS).
 - **Strings**: When you need a string constant without line breaks that's longer than 100 line
-  length max allows, use a multiline backtick string and function `@lib/trimAndJoin` will trim each
-  component line and join them without linebreaks.
+  length max allows, use a multiline backtick string and function `trimAndJoin` from the same
+  file to trim each component line and join them without linebreaks.
 - **Modules**: Prefer **ES Module** style (`import`/`export`). Use **CommonJS** (`require`) only
   when a third-party module does not support ESM.
 - **Async**: Use `async/await` over raw Promises where possible.
