@@ -8,5 +8,5 @@
 local/
 /build
 /node_modules
-/claudeThreadNames.txt
+/claudeSessionNames.txt
 .claude/
